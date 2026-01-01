@@ -22,7 +22,8 @@ class Student(db.Model):
 
     def __repr__(self):
         return f"<Student {self.name}>"
-
+with app.app_context():
+    db.create_all()
 # Create the routes for the different CRUDs
 # GET route to get all the students
 # Curl : curl -X GET http://localhost:5000/students
